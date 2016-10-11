@@ -1,5 +1,16 @@
 Welcome to the quic wiki!
 
+Special Packets:Version Negotiation Packets and Public Reset Packets. 特殊包：版本协商和连接重置
+Regular Packets：Frame Packets, and FEC Packets。常规包：帧（内容包）和检验包
+
+几个概念
+packet，stream, connection
+"Stream": A bi-directional flow of bytes across a logical channel within a QUIC connection.//流大于包，相当于http1.1时代的一个请求，或者一个响应。但是参考h2的模型，流应该是分帧，一个流里面可能会包含以前多个请求的数据，并且可能是稍微有点乱序
+packet包是限制在 1350/1370 字节的，相当于segment in tcp
+Stream类似于一个请求/响应
+Connection 一次连接
+
+packet 1350/1370 字节
 
 the Stream-ID must be
    even if the server initiates the stream, and odd if the client
@@ -7,3 +18,13 @@ the Stream-ID must be
 服务端的流ID是偶数的，客户端的流ID是奇数的。0不是一个有效的流ID，流1是客户端的第一个初始化的加密握手保留流
 流3也是保留的
 流是双向单调递增的，如果服务端先收到 流9，再收到 流7，它应该优雅地处理这事
+
+
+ This also
+       means that the sender of a RST_STREAM frame needs to continue
+       responding to incoming STREAM_FRAMEs on this stream with the
+       appropriate WINDOW_UPDATEs to ensure that the sender does not get
+       flow control blocked attempting to delivery the FIN.
+没看懂，应该是关于异常关闭流的情况
+
+
