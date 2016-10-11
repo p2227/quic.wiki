@@ -1,3 +1,9 @@
 Welcome to the quic wiki!
 
-文档说特殊的包都是conversion ID 64位的，似乎这里  https://github.com/p2227/quic/blob/master/lib/packet.js#L103 应该要用 0b00001110 ？ 带确认
+
+the Stream-ID must be
+   even if the server initiates the stream, and odd if the client
+   initiates the stream. 0 is not a valid Stream-ID.
+服务端的流ID是偶数的，客户端的流ID是奇数的。0不是一个有效的流ID，流1是客户端的第一个初始化的加密握手保留流
+流3也是保留的
+流是双向单调递增的，如果服务端先收到 流9，再收到 流7，它应该优雅地处理这事
