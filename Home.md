@@ -50,3 +50,7 @@ SRBF TCID COPT
 13 在应用上要注意的东西
 12-13应用
 1415是修改记录和参考资料
+
+还有其他文档：QUIC-CRYPTO是描述加密和传输握手
+draft-quic-loss-recovery是描述丢失恢复
+还有一些原理说明的文档
