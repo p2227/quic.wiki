@@ -1,5 +1,16 @@
 https://docs.google.com/document/d/1g5nIXAIkN_Y-7XJW5K45IblHd_L2f5LTaDUDwvZ5L6g/edit?usp=sharing
 
+1. 源地址欺骗
+2. 重放保护
+3. 握手消耗
+4. 电报协议
+5. 客户端握手
+6.
+7. 客户加密标签值
+8. 证书压缩
+9. 未来展望
+10.感谢
+
 两个问题：
 IP address spoofing 
 mirror DDoS
@@ -21,3 +32,12 @@ DH：算法基本要 m^e mod n=(m mod n)^e mod n
 http://crypto.stackexchange.com/questions/13288/proof-for-exponentiation-in-modular-arithemtic
 
 缺点：无法证明对方身份
+
+客户端握手：交换很多密码学的参数。
+CHLO 客户端hello包
+REJ 服务端拒绝包
+SCFG 服务端配置包
+SHLO 服务端hello包
+
+
+Key derivation 未看懂
