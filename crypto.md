@@ -3,10 +3,10 @@ https://docs.google.com/document/d/1g5nIXAIkN_Y-7XJW5K45IblHd_L2f5LTaDUDwvZ5L6g/
 1. 源地址欺骗
 2. 重放保护
 3. 握手消耗
-4. (**报文协议**)[#wire-protocol]
-5. 客户端握手
-6.
-7. 客户加密标签值
+4. [**报文协议**](#wire-protocol)，重点，报文格式的产生
+5. 客户端握手：握手的步骤和内容
+6. 密钥的产生
+7. 客户加密标签值：说一下CETV这个标签的值的产生
 8. 证书压缩
 9. 未来展望
 10.感谢
@@ -40,7 +40,7 @@ SCFG 服务端配置包
 SHLO 服务端hello包
 
 
-Key derivation 未看懂
+Key derivation 利用HKDF算法产生密钥
 
 
 
