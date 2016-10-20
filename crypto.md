@@ -3,7 +3,7 @@ https://docs.google.com/document/d/1g5nIXAIkN_Y-7XJW5K45IblHd_L2f5LTaDUDwvZ5L6g/
 1. 源地址欺骗
 2. 重放保护
 3. 握手消耗
-4. 电报协议
+4. (**报文协议**)[#wire-protocol]
 5. 客户端握手
 6.
 7. 客户加密标签值
@@ -41,3 +41,48 @@ SHLO 服务端hello包
 
 
 Key derivation 未看懂
+
+
+
+#wire-protocol
+4. **报文协议**
+
+0          1         …                 SLEN
++--------+--------+--------+--------+--------+
+|Type   (8)|   Stream   ID   (8,   16,   24,   or   32   bits)   |
+|          |       (Variable   length   SLEN   bytes)     |
++--------+--------+--------+--------+--------+
+SLEN+1    SLEN+2       …                                           SLEN+OLEN 
++--------+--------+--------+--------+--------+--------+--------+--------+
+|     Offset   (0,   16,   24,   32,   40,   48,   56,   or   64   bits)   (variable   length)      |
+|                      (Variable   length:   OLEN    bytes)                       |
++--------+--------+--------+--------+--------+--------+--------+--------+
+SLEN+OLEN+1     SLEN+OLEN+2
++-------------+-------------+
+|   Data   length   (0   or   16   bits)|
+|    Optional(maybe   0   bytes)    |
++------------+--------------+
+
+下接crypto文档：
+
+1. The   tag   of   the   message. 
+2. A   uint16   containing   the   number   of   tag‑value   pairs. 
+3. Two   bytes   of   padding   which   should   be   zero   when   sent   but   ignored   when   received. 
+4. A series of uint32 tags and uint32 end offsets, one for each tag‑value pair . The tags must be                                    
+strictly monotonically increasing, and the end‑offsets must be monotonic non‑decreasing.                    
+The end offset gives the offset, from the start of the value data, to a byte one beyond the end                                        
+of the data for that tag. (Thus the end offset of the last tag contains the length of the value                                        
+data). 
+5. The   value   data,   concatenated   without   padding. 
+
+
+|  1.TAG(4*8位)  |  2.tag-pairs的数量(16位无符号正数)  |  3.16位的`0` 
+|  4.一系列的tags-value对，数量见2，其中key的规则和1一样，value是小端的偏移值，这个偏移值的计算是从value区域开始计算的长度
+|value值|
+
+
+message的key是一个32bit的标志，这是一个权衡值，在一个魔鬼数字和冗余的字符串之间。
+这个标志(tag key)有可能是一个ASCII字符串，或者直接以16进制的形式出现（事实上一般是3个或者4个的ASCII字符）
+如果报文是少于4个字符的，以`0`填充
+(tag values)，默认以小端填充。16位的无符号正数。
+用两个字节的\0去填充的padding
