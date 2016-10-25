@@ -46,7 +46,7 @@ Key derivation 利用HKDF算法产生密钥
 
 #wire-protocol
 4. **报文协议**
-
+```
 0          1         …                 SLEN
 +--------+--------+--------+--------+--------+
 |Type   (8)|   Stream   ID   (8,   16,   24,   or   32   bits)   |
@@ -62,7 +62,7 @@ SLEN+OLEN+1     SLEN+OLEN+2
 |   Data   length   (0   or   16   bits)|
 |    Optional(maybe   0   bytes)    |
 +------------+--------------+
-
+```
 下接crypto文档：
 
 1. The   tag   of   the   message. 
@@ -75,14 +75,21 @@ of the data for that tag. (Thus the end offset of the last tag contains the leng
 data). 
 5. The   value   data,   concatenated   without   padding. 
 
-
+```
 |  1.TAG(4*8位)  |  2.tag-pairs的数量(16位无符号正数)  |  3.16位的`0` 
 |  4.一系列的tags-value对，数量见2，其中key的规则和1一样，value是小端的偏移值，这个偏移值的计算是从value区域开始计算的长度
 |value值|
-
+```
 
 message的key是一个32bit的标志，这是一个权衡值，在一个魔鬼数字和冗余的字符串之间。
 这个标志(tag key)有可能是一个ASCII字符串，或者直接以16进制的形式出现（事实上一般是3个或者4个的ASCII字符）
 如果报文是少于4个字符的，以`0`填充
 (tag values)，默认以小端填充。16位的无符号正数。
 用两个字节的\0去填充的padding
+
+
+客户端在发送一个完整的CHLO之后，意味着客户端可从server config和PUBS中计算出**非前向安全密钥**。我们称之为初始化密钥。
+服务端会接受或者拒绝这次握手。如果服务端拒绝，会发送一个REJ消息
+如果服务端接受，会发送一条SHLO消息，里面带有一个PUBS数据
+利用这个PUBS，两端再次计算出一个**前向安全密钥**
+以后的数据交换就利用这个**前向安全密钥**
