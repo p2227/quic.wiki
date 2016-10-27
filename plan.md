@@ -1,0 +1,1 @@
+类静态toBuffer必须传参，类实例toBuffer = static toBuffer(this)
