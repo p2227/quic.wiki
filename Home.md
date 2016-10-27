@@ -8,7 +8,11 @@ Regular Frame Types.
 
 几个概念
 packet，stream, connection
-"Stream": A bi-directional flow of bytes across a logical channel within a QUIC connection.//流大于包，相当于http1.1时代的一个请求，或者一个响应。但是参考h2的模型，流应该是分帧，一个流里面可能会包含以前多个请求的数据，并且可能是稍微有点乱序
+"Stream": A bi-directional flow of bytes across a logical channel within a QUIC connection.//
+
+流不一定大于包，流是一个抽象的概念，就相当于http2的流。流可能由分布在不同的packet中的frame组成。也有可能是一个frame
+
+
 packet包是限制在 1350/1370 字节的，相当于segment in tcp
 Stream类似于一个请求/响应
 Frame FramePacket的内容，比包要小
