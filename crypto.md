@@ -40,7 +40,7 @@ SCFG 服务端配置包
 SHLO 服务端hello包
 
 
-Key derivation 利用HKDF算法产生密钥
+Key derivation 利用HKDF算法传递密钥，【保证密钥传递的对方就是要传递的人，保证密钥传递过程中没有被篡改】
 
 
 
@@ -95,4 +95,5 @@ message的key是一个32bit的标志，这是一个权衡值，在一个魔鬼�
 以后的数据交换就利用这个**前向安全密钥**
 
 
-## 为什么ClientHello需要padding？从源代码的注释中找到，是为了在一定程度上防止DDOS攻击
+## 为什么ClientHello需要padding？从源代码的注释中找到，是为了在一定程度上防止自己服务器被别人利用来进行DDOS攻击
+https://www.v2ex.com/t/316882
