@@ -9,7 +9,7 @@ https://docs.google.com/document/d/1g5nIXAIkN_Y-7XJW5K45IblHd_L2f5LTaDUDwvZ5L6g/
 7. 客户加密标签值：说一下CETV这个标签的值的产生
 8. 证书压缩
 9. 未来展望
-10.感谢
+10. 感谢
 
 两个问题：
 IP address spoofing 
@@ -97,3 +97,17 @@ message的key是一个32bit的标志，这是一个权衡值，在一个魔鬼�
 
 ## 为什么ClientHello需要padding？从源代码的注释中找到，是为了在一定程度上防止自己服务器被别人利用来进行DDOS攻击
 https://www.v2ex.com/t/316882
+
+
+dh vs ecdh?
+
+dh是基于代数的，ecdh是基于椭圆曲线的，更加复杂。破解难度更大
+
+这里有ecdh的js实现 http://www-cs-students.stanford.edu/~tjw/jsbn/ecdh.html
+
+
+curve25519 vs p256?
+
+p256是美国某个机构制定的，具体应该是一些参数不一样，参考
+
+https://safecurves.cr.yp.to/
