@@ -38,6 +38,7 @@ the Stream-ID must be
 一个Frame Packet可以包含多个帧，但不会有一个帧横跨多个包
 
 ACK帧，很复杂，待复读
+STOP_WAITING: 发送方 发了一个包，但是没有收到 ACK，有时候会重发，重发的时候带上STOP_WAITING，告诉对方，小于某个包号的不用ACK了（丢了就丢了，不用再回复，你从某个包号开始回复就好）（也就是说现在就开始ACK）
 
 9. 传输参数
 必传
